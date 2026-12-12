@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>サービスメニュー・料金表</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --ink: #0f172a;
+      --ink-sub: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --navy: #0f2540;
+      --navy-soft: #eef3f9;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Control Bar (hidden in print) */
+    .control-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+
+    .control-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #eef2f6;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--ink-sub);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .segmented button:hover { color: var(--ink); }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+    }
+
+    .segmented button.active[data-mode="partner"] {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .segmented button.active[data-mode="internal"] {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-print,
+    .btn-lock {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-lock {
+      display: none;
+      border-color: #fecaca;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
+
+    .btn-lock:hover {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+    }
+
+    body[data-unlocked="true"] .btn-lock {
+      display: inline-block;
+    }
+
+    /* Mode Banner */
+    .mode-banner {
+      display: none;
+      max-width: 1080px;
+      margin: 14px auto 0;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    body[data-view-mode="partner"] .mode-banner.banner-partner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1px solid #ddd6fe;
+    }
+
+    body[data-view-mode="internal"] .mode-banner.banner-internal {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f2540 0%, #1b3b63 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 36px 38px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 760px;
+    }
+
+    .hero-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .pillar-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .pillar-chip .num {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.75;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .pillar-chip .title {
+      font-size: 14px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .pillar-chip .sub {
+      font-size: 12px;
+      opacity: 0.82;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Target Journey */
+    .journey-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .journey-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    body[data-audience="course"] .journey-card[data-for="course"],
+    body[data-audience="smb"] .journey-card[data-for="smb"] {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+    }
+
+    .journey-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .journey-flow {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin: 0;
+    }
+
+    .journey-flow strong { color: var(--ink); }
+
+    /* Sections */
+    .section-block {
+      margin-bottom: 32px;
+      break-inside: avoid;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .section-head.theme-blue { border-bottom-color: var(--blue); }
+    .section-head.theme-red { border-bottom-color: var(--red); }
+    .section-head.theme-emerald { border-bottom-color: var(--emerald); }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .theme-blue .section-kicker { color: var(--blue); }
+    .theme-red .section-kicker { color: var(--red); }
+    .theme-emerald .section-kicker { color: var(--emerald); }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 21px;
+      color: var(--navy);
+    }
+
+    .audience-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-course { background: var(--blue-bg); color: var(--blue); border-color: #bfdbfe; }
+    .badge-smb { background: var(--emerald-bg); color: var(--emerald); border-color: #a7f3d0; }
+    .badge-recommended { background: var(--amber-bg); color: var(--amber); border-color: #fde68a; }
+
+    .section-lead {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      margin: 0 0 16px;
+    }
+
+    /* Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .cards-grid.single { grid-template-columns: 1fr; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      break-inside: avoid;
+    }
+
+    .card.featured {
+      border: 1.5px solid var(--blue);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--ink-sub);
+    }
+
+    /* Price Block */
+    .price-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 5px 0;
+    }
+
+    .price-row + .price-row {
+      border-top: 1px dashed var(--border-strong);
+      margin-top: 4px;
+      padding-top: 8px;
+    }
+
+    .price-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .price-val { text-align: right; }
+
+    .price-main {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .price-tax {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* Bullet Lists */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .detail-box { font-size: 12.5px; }
+
+    .detail-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .detail-title.exclude { color: var(--amber); }
+
+    .detail-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-sub);
+    }
+
+    .detail-box li { margin-bottom: 3px; }
+
+    /* Mode Visibility Controls */
+    .only-standard { display: block; }
+    .only-partner { display: none; }
+    .only-internal { display: none; }
+
+    body[data-view-mode="partner"] .only-standard { display: none; }
+    body[data-view-mode="partner"] .only-partner { display: block; }
+
+    body[data-view-mode="internal"] .only-standard { display: none; }
+    body[data-view-mode="internal"] .only-partner { display: block; }
+    body[data-view-mode="internal"] .only-internal { display: block; }
+
+    /* Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 10px;
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .data-table td.num,
+    .data-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .formula-box {
+      background: var(--purple-bg);
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #3b0764;
+    }
+
+    .formula-box strong { color: #4c1d95; }
+
+    /* Common Rules */
+    .rules-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      break-inside: avoid;
+    }
+
+    .rules-box h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      color: var(--navy);
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-sub);
+    }
+
+    .rules-grid h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .rules-grid ul { margin: 0; padding-left: 18px; }
+    .rules-grid li { margin-bottom: 4px; }
+
+    /* Internal Panel */
+    .internal-panel {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 26px;
+      margin-top: 32px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+    }
+
+    .internal-panel h2 { margin: 0 0 6px; font-size: 19px; color: #fff; }
+    .internal-sub { margin: 0 0 20px; font-size: 12.5px; color: #94a3b8; }
+
+    .estimator-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .est-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .est-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .est-item label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .est-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .est-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .est-qty {
+      width: 54px;
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .est-summary {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px;
+      position: sticky;
+      top: 72px;
+    }
+
+    .est-summary h3 { margin: 0 0 12px; font-size: 14px; color: #e2e8f0; }
+
+    .sum-block {
+      padding: 10px 0;
+      border-bottom: 1px solid #334155;
+    }
+
+    .sum-label { font-size: 11.5px; color: #94a3b8; display: block; }
+    .sum-main { font-size: 22px; font-weight: 800; color: #38bdf8; }
+    .sum-tax { font-size: 12px; color: #cbd5e1; display: block; }
+
+    .btn-copy {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-copy:hover { background: #7dd3fc; }
+
+    .btn-reset {
+      width: 100%;
+      margin-top: 8px;
+      border: 1px solid #475569;
+      background: transparent;
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .internal-notes {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #334155;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .internal-note-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .internal-note-card h4 { margin: 0 0 6px; font-size: 13px; color: #f8fafc; }
+    .internal-note-card ul { margin: 0; padding-left: 18px; }
+
+    /* Unlock Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--navy);
+    }
+
+    .modal-card p {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: var(--ink-sub);
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .modal-input:focus { border-color: var(--purple); }
+
+    .modal-error {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--red);
+      min-height: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-cancel {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-sub);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-submit {
+      border: none;
+      background: var(--navy);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .dimmed { opacity: 0.58; }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 820px) {
+      .hero { padding: 26px 22px; }
+      .hero h1 { font-size: 22px; }
+      .hero-pillars,
+      .journey-grid,
+      .cards-grid,
+      .rules-grid,
+      .estimator-layout,
+      .internal-notes { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        font-size: 11px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .hero { padding: 22px 24px; margin-bottom: 18px; }
+      .card, .rules-box, .journey-box { box-shadow: none; }
+      .internal-panel { display: none !important; }
+      @page { size: A4; margin: 12mm; }
+    }
+  </style>
+</head>
+<body data-view-mode="standard" data-audience="all" data-unlocked="false">
+
+  <!-- Control Bar (hidden in print) -->
+  <div class="control-bar no-print">
+    <div class="control-inner">
+      <div class="control-group">
+        <span class="control-label">表示モード</span>
+        <div class="segmented" role="group" aria-label="表示モード切替">
+          <button type="button" class="active" data-mode="standard" title="ショートカット: 1">標準（公開用）</button>
+          <button type="button" data-mode="partner" title="ショートカット: 2（要パスコード）">🔒 パートナー</button>
+          <button type="button" data-mode="internal" title="ショートカット: 3（要パスコード）">🔒 自分用</button>
+        </div>
+        <button type="button" class="btn-lock" id="btn-lock">ロックして閉じる</button>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">顧客タイプ</span>
+        <div class="segmented" role="group" aria-label="顧客タイプ切替">
+          <button type="button" class="active" data-audience-btn="all">すべて</button>
+          <button type="button" data-audience-btn="course">講座・コンテンツ</button>
+          <button type="button" data-audience-btn="smb">実業・中小企業</button>
+        </div>
+        <button type="button" class="btn-print" onclick="window.print()">PDF保存 / 印刷</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode Banners -->
+  <div class="mode-banner banner-partner no-print">
+    <span>パートナー表示モード（復号済）：限定条件・試算を表示中です（このままPDF保存可能）</span>
+    <span>1=標準 / 2=パートナー / 3=自分用</span>
+  </div>
+  <div class="mode-banner banner-internal no-print">
+    <span>自分用モード（復号済）：下部に簡易見積もりシミュレーター・社内メモを表示中です</span>
+    <span>※PDF印刷時は社内パネルは自動除外されます</span>
+  </div>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-meta">
+        <span class="brand-tag" id="brand-name">YOUR COMPANY / 屋号（仮）</span>
+        <span id="doc-updated">サービスメニュー・料金表（税抜 / 税込併記）</span>
+      </div>
+      <h1>売上づくりと、現場の仕組み化を一気通貫で支援</h1>
+      <p>
+        マーケティング設計（ローンチ・広告運用）、資産型YouTube運用、AI×業務効率化の3領域で、
+        「売れる仕組み」と「経営者・講師の稼働を圧迫しない運営体制」を同時に構築します。
+      </p>
+      <div class="hero-pillars">
+        <div class="pillar-chip">
+          <span class="num">SERVICE 01</span>
+          <span class="title">ローンチ設計・広告運用</span>
+          <span class="sub">オファー設計〜ファネル・UTAGE・数値管理</span>
+        </div>
+        <div class="pillar-chip">
+          <span class="num">SERVICE 02</span>
+          <span class="title">ホームページ型 YouTube運用</span>
+          <span class="sub">月1まとめ撮り・AI編集でCPA改善・採用強化</span>
+        </div>
+        <div class="pillar-chip">
+          <span class="num">SERVICE 03</span>
+          <span class="title">AI業務効率化・仕組み化</span>
+          <span class="sub">業務棚卸し・現場撮影マニュアル・DB/座組み設計</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Target Journey -->
+    <section class="journey-box">
+      <div class="journey-grid">
+        <div class="journey-card" data-for="course">
+          <h3>講座ビジネス・コンテンツ販売者の方へ</h3>
+          <p class="journey-flow">
+            <strong>① エバーグリーン／ローンチ・広告</strong>で売上基盤を確立 →
+            <strong>② YouTube運用</strong>で比較検討層の教育＆広告CPAを改善 →
+            <strong>③ 業務効率化・運営座組み設計</strong>で講師の稼働を削減
+          </p>
+        </div>
+        <div class="journey-card" data-for="smb">
+          <h3>実業・中小企業の経営者の方へ</h3>
+          <p class="journey-flow">
+            <strong>① 業務棚卸し・AIマニュアル＆撮影</strong>で属人化を解消 →
+            <strong>② 会社YouTube運用</strong>で社内の透明性アップ・採用強化・認知拡大 →
+            <strong>③ 必要に応じてマーケ・集客設計</strong>へ拡張
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE 01 -->
+    <section class="section-block" id="sec-launch" data-target="course">
+      <div class="section-head theme-blue">
+        <div>
+          <span class="section-kicker">Service 01 — Marketing &amp; Launch</span>
+          <h2>ローンチ設計・広告運用・ファネル構築</h2>
+        </div>
+        <div class="audience-badges">
+          <span class="badge badge-course">講座・コンテンツ向け 主軸</span>
+          <span class="badge badge-smb">実業の集客拡張にも対応</span>
+        </div>
+      </div>
+      <p class="section-lead">
+        エバーグリーンローンチ／スポットローンチの全体設計から、広告運用・UTAGE構築・数値管理シートの単体切り出しまで対応します。
+      </p>
+
+      <div class="cards-grid">
+        <!-- 1-1 Full Launch Package -->
+        <article class="card featured">
+          <div class="card-top">
+            <h3>ローンチ全体設計・運用フルパッケージ<br><small style="font-size:12.5px; color:var(--ink-muted); font-weight:600;">（エバーグリーン／スポット対応）</small></h3>
+            <span class="badge badge-recommended">一気通貫</span>
+          </div>
+          <p class="card-desc">
+            コンセプト・オファー設計からファネル構築、制作物、UTAGE設定、数値管理、広告運用までを丸ごと巻き取り、売上の最大化を狙う共同推進プランです。
+          </p>
+
+          <!-- Standard View Price (Public Safe) -->
+          <div class="price-box only-standard">
+            <div class="price-row">
+              <span class="price-label">レベニューシェア（共同事業）型</span>
+              <div class="price-val">
+                <span class="price-main">初期費用 ＋ 成果報酬</span>
+                <span class="price-tax">※事業規模・実績・広告予算に応じて個別設計</span>
+              </div>
+            </div>
+            <div class="price-row">
+              <span class="price-label">スポット買取（シェアなし）型</span>
+              <div class="price-val">
+                <span class="price-main">500,000円〜</span>
+                <span class="price-tax">税込 550,000円〜（規模により個別見積／広告運用別）</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decrypted Partner Slot (empty in source; injected only after AES-GCM decrypt) -->
+          <div class="only-partner" id="partner-slot"></div>
+
+          <div class="detail-grid" style="margin-top:14px;">
+            <div class="detail-box">
+              <p class="detail-title">含まれる範囲</p>
+              <ul>
+                <li>コンセプト・オファー設計、全体ファネル設計</li>
+                <li>制作物ディレクション／作成、UTAGE構築、数値管理シート作成</li>
+                <li>広告アカウント運用・数値改善（共同事業型の場合）</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <p class="detail-title exclude">含まれないもの（別枠）</p>
+              <ul>
+                <li>広告費・UTAGE等のツール実費（クライアント名義・直払い）</li>
+                <li>販売後の講座運営・受講生対応・バックオフィス整備（→ Service 03）</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1-2 Ads Only -->
+        <article class="card">
+          <div class="card-top">
+            <h3>広告運用代行（単体）</h3>
+            <span class="badge badge-course">集客運用</span>
+          </div>
+          <p class="card-desc">
+            すでにファネルや販売導線をお持ちの方向けの、Meta広告等の運用代行・数値改善プランです。
+          </p>
+          <div class="price-box">
+            <div class="price-row">
+              <span class="price-label">初期設定費（初回のみ）</span>
+              <div class="price-val">
+                <span class="price-main">50,000〜100,000円</span>
+                <span class="price-tax">税込 55,000〜110,000円</span>
+              </div>
+            </div>
+            <div class="price-row">
+              <span class="price-label">月額運用代行費</span>
+              <div class="price-val">
+                <span class="price-main">月 100,000〜150,000円</span>
+                <span class="price-tax">税込 110,000〜165,000円（または広告費の20%のいずれか高い方）</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <p class="detail-title">含まれる範囲</p>
+              <ul>
+                <li>アカウント初期設計・計測タグ設置・配信設定</li>
+                <li>日々の入札・ターゲティング調整、数値レポーティング</li>
+                <li>クリエイティブ改善提案（バナー・動画の方向性設計）</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <p class="detail-title exclude">含まれないもの</p>
+              <ul>
+                <li>広告費実費（クライアントカード直払い）</li>
+                <li>規定本数を超えるバナー・動画クリエイティブ制作（別途見積）</li>
+                <li>LP・ファネル・UTAGE側の大幅改修</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1-3 UTAGE Only -->
+        <article class="card">
+          <div class="card-top">
+            <h3>UTAGE構築（単体）</h3>
+            <span class="badge badge-course">システム構築</span>
+          </div>
+          <p class="card-desc">
+            ファネルの複雑度やご準備状況（構成・原稿の有無）に応じて3段階で明朗に設定しています。
+          </p>
+          <div class="price-box">
+            <div class="price-row">
+              <span class="price-label">ライト（設定・流し込みのみ）</span>
+              <div class="price-val">
+                <span class="price-main">30,000〜50,000円</span>
+                <span class="price-tax">税込 33,000〜55,000円</span>
+              </div>
+            </div>
+            <div class="price-row">
+              <span class="price-label">スタンダード（標準ファネル1式）</span>
+              <div class="price-val">
+                <span class="price-main">100,000円</span>
+                <span class="price-tax">税込 110,000円</span>
+              </div>
+            </div>
+            <div class="price-row">
+              <span class="price-label">複雑設計（バックエンド＋ダウンセル複数等）</span>
+              <div class="price-val">
+                <span class="price-main">200,000円〜</span>
+                <span class="price-tax">税込 220,000円〜（基本10万＋複雑加算10万〜）</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <p class="detail-title">含まれる範囲</p>
+              <ul>
+                <li>オプトイン・ステップ配信・決済連携・サンキュー導線の組み込み</li>
+                <li>テスト配信・決済導線の動作確認</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <p class="detail-title exclude">前提・含まれないもの</p>
+              <ul>
+                <li>ライトプランは構成・原稿・画像すべて支給済みの場合のみ適用</li>
+                <li>LPデザインやセールスコピーのゼロからの執筆は別途見積</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1-4 KPI Sheet Only -->
+        <article class="card">
+          <div class="card-top">
+            <h3>数値管理シート作成（単体）</h3>
+            <span class="badge badge-course">数値可視化</span>
+          </div>
+          <p class="card-desc">
+            広告費・リスト獲得単価（CPA）・成約率・ROAS・収支を一目で把握できる専用のスプレッドシートを設計・構築します。
+          </p>
+          <div class="price-box">
+            <div class="price-row">
+              <span class="price-label">スポット制作費</span>
+              <div class="price-val">
+                <span class="price-main">70,000円</span>
+                <span class="price-tax">税込 77,000円</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <p class="detail-title">含まれる範囲</p>
+              <ul>
+                <li>ファネル構造に合わせたKPI設計・計算式組み込み</li>
+                <li>日次／月次ダッシュボード構築および使い方レクチャー</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <p class="detail-title exclude">含まれないもの</p>
+              <ul>
+                <li>公開後の日々の数値入力代行および定常的な分析・改善伴走</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SERVICE 02 -->
+    <section class="section-block" id="sec-youtube" data-target="both">
+      <div class="section-head theme-red">
+        <div>
+          <span class="section-kicker">Service 02 — Asset YouTube</span>
+          <h2>ホームページ型 YouTube運用代行</h2>
+        </div>
+        <div class="audience-badges">
+          <span class="badge badge-course">広告CPA改善・検討層教育</span>
+          <span class="badge badge-smb">採用強化・会社の透明性向上</span>
+        </div>
+      </div>
+      <p class="section-lead">
+        バズ狙いではなく「価値観を伝える営業マン・ホームページ代わり」として機能させる運用代行です。AIワークフローを活用することで、現地撮影込みでも導入しやすい価格帯を実現しています。
+      </p>
+
+      <div class="cards-grid single">
+        <article class="card">
+          <div class="card-top">
+            <h3>スタンダード運用プラン（月4〜5本投稿・現地撮影込み）</h3>
+            <span class="badge badge-recommended">高コスパ・資産化</span>
+          </div>
+          <p class="card-desc">
+            講座オーナーの方は「広告から検索した比較検討層の成約率アップ・リストイン促進」、実業・中小企業の方は「代表や現場の雰囲気が伝わる採用・広報資産」として活用できます。
+          </p>
+          <div class="price-box">
+            <div class="price-row">
+              <span class="price-label">月額運用代行費</span>
+              <div class="price-val">
+                <span class="price-main">月額 150,000円</span>
+                <span class="price-tax">税込 165,000円 / 月</span>
+              </div>
+            </div>
+            <div class="price-row">
+              <span class="price-label">初期チャンネル設計費（初回のみ）</span>
+              <div class="price-val">
+                <span class="price-main">50,000〜100,000円</span>
+                <span class="price-tax">税込 55,000〜110,000円（※他サービス継続中クライアントは免除可）</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+            <div class="detail-box">
+              <p class="detail-title">含まれる範囲</p>
+              <ul>
+                <li>企画立案・構成案の作成（月4〜5本分）</li>
+                <li>現地での撮影ディレクション・撮影（<strong>月1回・半日で4〜5本まとめ撮り</strong>）</li>
+                <li>ビジネス系シンプル編集（AIワークフロー活用）</li>
+                <li>サムネイルボード作成・サムネイル制作（人物素材ご提供前提）</li>
+                <li>YouTube投稿設定・概要欄導線整備</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <p class="detail-title exclude">前提条件・含まれないもの</p>
+              <ul>
+                <li>撮影場所への交通費・宿泊費は実費精算（遠方は出張費別途）</li>
+                <li>編集修正は1本につき1回まで（構成変更・テレビ番組風の過度な手動演出は対象外）</li>
+                <li>月2回以上の追加撮影やショート動画大量切り抜きはオプション見積</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SERVICE 03 -->
+    <section class="section-block" id="sec-ops" data-target="smb">
+      <div class="section-head theme-emerald">
+        <div>
+          <span class="section-kicker">Service 03 — AI Operations &amp; Systematization</span>
+          <h2>業務効率化・AIマニュアル・仕組み化支援</h2>
+        </div>
+        <div class="audience-badges">
+          <span class="badge badge-smb">実業・中小企業向け 主軸</span>
+          <span class="badge badge-course">講座運営のバックオフィス効率化</span>
+        </div>
+      </div>
+      <p class="section-lead">
+        業務の棚卸しからAIマニュアル作成、データベース設計、現場撮影まで対応。「経営者・講師の稼働を減らしながら、誰でも同じ品質で回る仕組み」を作ります。
+      </p>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>仕組み化・AI業務効率化 伴走サポート</h3>
+            <span class="badge badge-smb">設計・内製化支援</span>
+          </div>
+          <p class="card-desc">
+            業務の棚卸しの考え方、AIマニュアル作りのノウハウ共有、データベース設計、講座運営の座組み見直しを継続的にサポートするプランです。
+          </p>
+          <div class="price-box">
+            <div class="price-row">
+              <span class="price-label">月額サポート費</span>
+              <div class="price-val">
+                <span class="price-main">月額 150,000円</span>
+                <span class="price-tax">税込 165,000円 / 月</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <p class="detail-title">含まれる範囲</p>
+              <ul>
+                <li>定例MTG（月1〜2回）＋チャットでの設計相談</li>
+                <li>業務棚卸し・優先順位付け・AIツール選定アドバイス</li>
+                <li>マニュアル作成ノウハウ共有、データベース構成設計</li>
+                <li>講師稼働を抑えつつ成果を出す「講座運営の座組み」知見提供</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <p class="detail-title exclude">含まれないもの（→ 右記オプションへ）</p>
+              <ul>
+                <li>マニュアルの実制作、システム・DBの実構築作業</li>
+                <li>現地訪問ヒアリング・現場撮影</li>
+                <li>受講生対応や講師業務の直接代行</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>実制作・システム構築・現地撮影（スポット）</h3>
+            <span class="badge badge-recommended">丸投げ実装</span>
+          </div>
+          <p class="card-desc">
+            「ノウハウ共有だけでなく実際に作ってほしい」「店舗や現場に来て撮影しながらマニュアル化してほしい」という方向けの実装メニューです。
+          </p>
+          <div class="price-box">
+            <div class="price-row">
+              <span class="price-label">現地ヒアリング・撮影（Osmo等持参）</span>
+              <div class="price-val">
+                <span class="price-main">50,000〜100,000円 / 日</span>
+                <span class="price-tax">税込 55,000〜110,000円（＋交通費・宿泊費実費）</span>
+              </div>
+            </div>
+            <div class="price-row">
+              <span class="price-label">AIマニュアル制作・DB／システム実装</span>
+              <div class="price-val">
+                <span class="price-main">150,000〜500,000円〜</span>
+                <span class="price-tax">税込 165,000〜550,000円〜（業務数・要件により個別見積）</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <p class="detail-title">主な成果物イメージ</p>
+              <ul>
+                <li>現場動画撮影 → AI文字起こし・手順書化 → 検索可能なDB格納</li>
+                <li>社内FAQ用AI・カスタムGPT／業務自動化ワークフロー構築</li>
+                <li>講座運営の受講生管理DB・自動化フロー実装</li>
+              </ul>
+            </div>
+            <div class="detail-box">
+              <p class="detail-title exclude">前提条件</p>
+              <ul>
+                <li>着手前に「対象業務の範囲と成果物リスト」を合意の上で正式見積</li>
+                <li>納品後の継続改修・運用定着は月額サポート（月15万円）をご案内</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Common Terms -->
+    <section class="rules-box">
+      <h2>ご契約・お取引の共通前提</h2>
+      <div class="rules-grid">
+        <div>
+          <h4>お支払い・実費について</h4>
+          <ul>
+            <li>記載金額はすべて「税抜価格（税込価格・消費税10%）」で併記しています。</li>
+            <li>広告費・UTAGE・AIツール・サーバー等の外部利用料は、原則クライアント名義・直接決済をお願いしております。</li>
+            <li>現地訪問・撮影に伴う交通費・宿泊費は実費精算となります。</li>
+          </ul>
+        </div>
+        <div>
+          <h4>業務範囲（スコープ）の明確化</h4>
+          <ul>
+            <li>「集客・売上支援（ローンチ・広告）」と「運営・業務効率化支援」は別メニューとなります。</li>
+            <li>月額サポート契約には、実制作・システム実装・現地撮影は含まれません（必要時に都度お見積りいたします）。</li>
+            <li>ご契約時は顧問弁護士監修の業務委託契約書を締結のうえ進行いたします。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Decrypted Internal Panel (empty in source; injected only after AES-GCM decrypt) -->
+    <section class="internal-panel only-internal no-print" id="internal-panel"></section>
+
+    <footer class="footer">
+      <span id="footer-brand">YOUR COMPANY / 屋号（仮）</span> ｜ お問い合わせ：<span id="footer-contact">contact@example.com</span>
+    </footer>
+  </main>
+
+  <!-- Passcode Modal -->
+  <div class="modal-backdrop no-print" id="unlock-modal" role="dialog" aria-modal="true" aria-labelledby="unlock-title">
+    <div class="modal-card">
+      <h3 id="unlock-title">限定モードのロック解除</h3>
+      <p>パートナー条件・自分用見積もりはAES-256-GCMで暗号化されています。パスコードを入力してください。</p>
+      <form id="unlock-form">
+        <input type="password" id="passcode-input" class="modal-input" placeholder="パスコードを入力" autocomplete="off" required />
+        <div class="modal-error" id="unlock-error"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="btn-cancel-unlock">キャンセル</button>
+          <button type="submit" class="btn-submit">ロック解除</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 会社名・連絡先の設定（ここを書き換えるだけで全体に反映）
+    // =========================================================
+    const COMPANY_CONFIG = {
+      brandName: "YOUR COMPANY（屋号・社名）",
+      contact: "contact@example.com",
+      updatedLabel: "サービスメニュー・料金表（税抜 / 税込併記）"
+    };
+
+    document.getElementById("brand-name").textContent = COMPANY_CONFIG.brandName;
+    document.getElementById("footer-brand").textContent = COMPANY_CONFIG.brandName;
+    document.getElementById("footer-contact").textContent = COMPANY_CONFIG.contact;
+    document.getElementById("doc-updated").textContent = COMPANY_CONFIG.updatedLabel;
+
+    // =========================================================
+    // 暗号化ペイロード（scripts/encrypt-into-index.mjs で生成）
+    // =========================================================
+    /*__ENCRYPTED_PAYLOAD_START__*/
+    const ENCRYPTED_BUNDLE = {"v":1,"alg":"PBKDF2-SHA256+AES-256-GCM","iterations":200000,"salt":"SLZs6v+7ItIIXOsX3O/VXw==","iv":"tEXv2oMAv491/6yG","ciphertext":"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"};
+    /*__ENCRYPTED_PAYLOAD_END__*/
+
+    // =========================================================
+    // Web Crypto (PBKDF2 + AES-256-GCM) 復号処理
+    // =========================================================
+    const SESSION_KEY = "service_menu_unlocked_pass";
+    let isUnlocked = false;
+    let pendingMode = "partner";
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function decryptBundle(passcode) {
+      if (!ENCRYPTED_BUNDLE) throw new Error("暗号化データが未設定です。");
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("この環境では暗号復号APIが利用できません（HTTPSまたはlocalhostで開いてください）。");
+      }
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(passcode),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      const aesKey = await crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: b64ToBytes(ENCRYPTED_BUNDLE.salt),
+          iterations: ENCRYPTED_BUNDLE.iterations,
+          hash: "SHA-256"
+        },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(ENCRYPTED_BUNDLE.iv) },
+        aesKey,
+        b64ToBytes(ENCRYPTED_BUNDLE.ciphertext)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    // =========================================================
+    // モード切替 & ロック制御
+    // =========================================================
+    const modeButtons = document.querySelectorAll("[data-mode]");
+    const partnerSlot = document.getElementById("partner-slot");
+    const internalPanel = document.getElementById("internal-panel");
+    const unlockModal = document.getElementById("unlock-modal");
+    const passcodeInput = document.getElementById("passcode-input");
+    const unlockError = document.getElementById("unlock-error");
+
+    function updateModeButtonsUI(mode) {
+      document.body.setAttribute("data-view-mode", mode);
+      document.body.setAttribute("data-unlocked", String(isUnlocked));
+      modeButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+        if (btn.dataset.mode === "partner") {
+          btn.textContent = isUnlocked ? "パートナー（限定）" : "🔒 パートナー";
+        }
+        if (btn.dataset.mode === "internal") {
+          btn.textContent = isUnlocked ? "自分用（見積・メモ）" : "🔒 自分用";
+        }
+      });
+    }
+
+    function openUnlockModal(targetMode) {
+      pendingMode = targetMode;
+      unlockError.textContent = "";
+      passcodeInput.value = "";
+      unlockModal.classList.add("open");
+      setTimeout(() => passcodeInput.focus(), 50);
+    }
+
+    function closeUnlockModal() {
+      unlockModal.classList.remove("open");
+    }
+
+    let unlockedMeta = { revshareSummary: "あり", revshareCopyLine: "■ レベニューシェア：別途契約条件による" };
+
+    async function unlockWithPasscode(passcode, targetMode, silent = false) {
+      try {
+        const data = await decryptBundle(passcode);
+        partnerSlot.innerHTML = data.partnerHtml;
+        internalPanel.innerHTML = data.internalHtml;
+        unlockedMeta = data.meta || unlockedMeta;
+        isUnlocked = true;
+        sessionStorage.setItem(SESSION_KEY, passcode);
+        bindEstimator();
+        closeUnlockModal();
+        updateModeButtonsUI(targetMode);
+        return true;
+      } catch (err) {
+        if (!silent) {
+          unlockError.textContent = "パスコードが正しくありません。";
+        }
+        return false;
+      }
+    }
+
+    function lockNow() {
+      isUnlocked = false;
+      sessionStorage.removeItem(SESSION_KEY);
+      partnerSlot.innerHTML = "";
+      internalPanel.innerHTML = "";
+      updateModeButtonsUI("standard");
+    }
+
+    function requestMode(mode) {
+      if (mode === "standard") {
+        updateModeButtonsUI("standard");
+        return;
+      }
+      if (isUnlocked) {
+        updateModeButtonsUI(mode);
+      } else {
+        openUnlockModal(mode);
+      }
+    }
+
+    modeButtons.forEach(btn => {
+      btn.addEventListener("click", () => requestMode(btn.dataset.mode));
+    });
+
+    document.getElementById("btn-lock").addEventListener("click", lockNow);
+    document.getElementById("btn-cancel-unlock").addEventListener("click", closeUnlockModal);
+    unlockModal.addEventListener("click", (e) => {
+      if (e.target === unlockModal) closeUnlockModal();
+    });
+
+    document.getElementById("unlock-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await unlockWithPasscode(passcodeInput.value.trim(), pendingMode, false);
+    });
+
+    // キーボードショートカット: 1=標準, 2=パートナー, 3=自分用
+    document.addEventListener("keydown", (e) => {
+      if (unlockModal.classList.contains("open")) {
+        if (e.key === "Escape") closeUnlockModal();
+        return;
+      }
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.key === "1") requestMode("standard");
+      if (e.key === "2") requestMode("partner");
+      if (e.key === "3") requestMode("internal");
+    });
+
+    // 起動時：URLハッシュ(#key=...&mode=partner) または同一タブsessionStorageで自動復号
+    (async function initUnlock() {
+      const hash = window.location.hash.replace(/^#/, "");
+      const params = new URLSearchParams(hash);
+      const hashKey = params.get("key");
+      const hashMode = params.get("mode") || "partner";
+
+      if (hashKey) {
+        const ok = await unlockWithPasscode(hashKey, ["partner", "internal"].includes(hashMode) ? hashMode : "partner", true);
+        if (ok) {
+          // Zoom画面共有時にURL欄にパスコードが残らないよう即消去
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+          return;
+        }
+      }
+
+      const saved = sessionStorage.getItem(SESSION_KEY);
+      if (saved) {
+        await unlockWithPasscode(saved, "standard", true);
+      }
+    })();
+
+    // =========================================================
+    // 顧客タイプ別ハイライト（all / course / smb）
+    // =========================================================
+    const audButtons = document.querySelectorAll("[data-audience-btn]");
+    const secLaunch = document.getElementById("sec-launch");
+    const secYoutube = document.getElementById("sec-youtube");
+    const secOps = document.getElementById("sec-ops");
+
+    function setAudience(aud) {
+      document.body.setAttribute("data-audience", aud);
+      audButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.audienceBtn === aud);
+      });
+      [secLaunch, secYoutube, secOps].forEach(el => el.classList.remove("dimmed"));
+      if (aud === "smb") {
+        secLaunch.classList.add("dimmed");
+      }
+    }
+    audButtons.forEach(btn => {
+      btn.addEventListener("click", () => setAudience(btn.dataset.audienceBtn));
+    });
+
+    // =========================================================
+    // 簡易見積もりシミュレーター（復号後にバインド）
+    // =========================================================
+    const fmt = (n) => n.toLocaleString("ja-JP") + "円";
+    const taxIn = (n) => Math.round(n * 1.1);
+
+    function bindEstimator() {
+      const list = document.getElementById("est-list");
+      if (!list) return;
+
+      function calcEstimate() {
+        const checks = list.querySelectorAll('input[type="checkbox"]');
+        let initEx = 0;
+        let monEx = 0;
+        let hasRev = false;
+        const lines = [];
+
+        checks.forEach(cb => {
+          if (!cb.checked) return;
+          const type = cb.dataset.type;
+          let price = Number(cb.dataset.price || 0);
+          let label = cb.dataset.name;
+
+          if (cb.dataset.qtyId) {
+            const qty = Math.max(1, Number(document.getElementById(cb.dataset.qtyId).value || 1));
+            price = price * qty;
+            label = `${label} × ${qty}日`;
+          }
+
+          if (type === "init") {
+            initEx += price;
+            lines.push(`・${label}：${fmt(price)}（税込 ${fmt(taxIn(price))}）`);
+          } else if (type === "monthly") {
+            monEx += price;
+            lines.push(`・${label}：月額 ${fmt(price)}（税込 ${fmt(taxIn(price))}）`);
+          } else if (type === "revshare") {
+            hasRev = true;
+            lines.push(`・${label}`);
+          }
+        });
+
+        document.getElementById("sum-init-ex").textContent = fmt(initEx);
+        document.getElementById("sum-init-in").textContent = `税込 ${fmt(taxIn(initEx))}`;
+        document.getElementById("sum-mon-ex").textContent = fmt(monEx);
+        document.getElementById("sum-mon-in").textContent = `税込 ${fmt(taxIn(monEx))}`;
+        document.getElementById("sum-rev-text").textContent = hasRev ? unlockedMeta.revshareSummary : "なし";
+        return { initEx, monEx, hasRev, lines };
+      }
+
+      list.querySelectorAll("input").forEach(el => {
+        el.addEventListener("change", calcEstimate);
+        el.addEventListener("input", calcEstimate);
+      });
+
+      document.getElementById("btn-copy-est").addEventListener("click", async () => {
+        const { initEx, monEx, hasRev, lines } = calcEstimate();
+        const text = [
+          "【概算お見積り】",
+          ...(lines.length ? lines : ["（項目未選択）"]),
+          "",
+          `■ 初期・スポット合計：${fmt(initEx)}（税込 ${fmt(taxIn(initEx))}）`,
+          `■ 月額合計：${fmt(monEx)}（税込 ${fmt(taxIn(monEx))}）`,
+          ...(hasRev ? [unlockedMeta.revshareCopyLine] : []),
+          "※広告費・外部ツール利用料・現地交通費は別途実費となります。"
+        ].join("\n");
+
+        try {
+          await navigator.clipboard.writeText(text);
+          const btn = document.getElementById("btn-copy-est");
+          const orig = btn.textContent;
+          btn.textContent = "コピーしました！";
+          setTimeout(() => (btn.textContent = orig), 1800);
+        } catch {
+          alert(text);
+        }
+      });
+
+      document.getElementById("btn-reset-est").addEventListener("click", () => {
+        list.querySelectorAll('input[type="checkbox"]').forEach(cb => (cb.checked = false));
+        const q = document.getElementById("qty-shoot");
+        if (q) q.value = 1;
+        calcEstimate();
+      });
+
+      calcEstimate();
+    }
+  </script>
+</body>
+</html>
